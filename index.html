@@ -55,7 +55,7 @@ import * as T from 'three';import {OrbitControls} from 'three/addons/controls/Or
 let UP_IMG='',DOWN_IMG='';
 const V=[
  {t:'🚫 Do not go near',col:0xff2d55,good:0,f:(h,c,p)=>c>=9&&p<=2&&h<=4,r:'Low hot, low personality, high crazy. Zero upside.'},
- {t:'💍 Wife material',col:0xff66cc,good:1,f:(h,c,p)=>h>=8&&p>=8&&c>=7&&c<=8&&Math.abs(h-p)<=.5,r:'Hot and Personality 8+ and within half a point of each other. Crazy 7 to 8.'},
+ {t:'💍 Wife material',col:0xff66cc,good:1,f:(h,c,p)=>h>=8&&p>=8&&c<=8&&Math.abs(h-p)<=.5,r:'Hot and Personality 8+ and within half a point of each other. Crazy 8 or lower (lower is better).'},
  {t:'🌹 Date',col:0x32d4ff,good:1,f:(h,c,p)=>h>=7&&p>=7&&c<8,r:'Hot 7+, Personality 7+, Crazy under 8.'},
  {t:'🔥 Always smash',col:0xff9f0a,good:1,f:(h,c,p)=>h>=9,r:'9+ hot overrides the crazy scale.'},
  {t:'🏃 Run',col:0xff453a,good:0,f:(h,c,p)=>c>=9&&p<=4,r:'Very crazy with a weak personality.'},
@@ -106,4 +106,4 @@ addEventListener('resize',resize);resize();
  box.material.color.copy(col);edges.material.color.copy(col);orb.material.color.copy(col);orb.material.emissive.copy(col);halo.material.color.copy(col);
  orb.position.copy(cur);halo.position.copy(cur);halo.scale.setScalar(1+.15*Math.sin(t/300));
  oc.update();R.render(S,cam)})(0);
-</script></body></html> 
+</script></body></html>
