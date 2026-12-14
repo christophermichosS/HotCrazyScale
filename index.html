@@ -42,7 +42,7 @@ input:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3
  <button id="grab" aria-label="Toggle panel"></button>
  <div id="v"></div><div id="r"></div>
  <div class="row"><div class="lb"><span>🔥 Hot</span><b id="hv"></b></div><input id="h" type="range" min="0" max="10" step="0.5" value="5" style="--c:#ff9f0a"></div>
- <div class="row"><div class="lb"><span>🌀 Crazy</span><b id="cv"></b></div><input id="c2" type="range" min="0" max="10" step="0.5" value="5" style="--c:#ff375f"></div>
+ <div class="row"><div class="lb"><span>🌀 Crazy</span><b id="cv"></b></div><input id="c2" type="range" min="6" max="10" step="0.5" value="6" style="--c:#ff375f"></div>
  <div class="row" style="margin:0"><div class="lb"><span>✨ Personality</span><b id="pv"></b></div><input id="p" type="range" min="0" max="10" step="0.5" value="5" style="--c:#30d158"></div>
 </div>
 <div id="set"><div class="glass"><h3>Verdict images</h3>
@@ -54,16 +54,16 @@ input:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3
 import * as T from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 let UP_IMG='',DOWN_IMG='';
 const V=[
- {t:'🚫 Do not go near',col:0xff2d55,good:0,f:(h,c,p)=>c>=8&&p<=2&&h<=4,r:'Low hot, low personality, high crazy. Zero upside.'},
- {t:'💍 Wife material',col:0xff66cc,good:1,f:(h,c,p)=>h>=8&&p>=8&&c<6&&c<h&&c<p,r:'Hot 8+, Personality 8+, Crazy under 6 and below both.'},
- {t:'🌹 Date',col:0x32d4ff,good:1,f:(h,c,p)=>h>=7&&p>=7&&c<7,r:'Hot 7+, Personality 7+, Crazy under 7.'},
+ {t:'🚫 Do not go near',col:0xff2d55,good:0,f:(h,c,p)=>c>=9&&p<=2&&h<=4,r:'Low hot, low personality, high crazy. Zero upside.'},
+ {t:'💍 Wife material',col:0xff66cc,good:1,f:(h,c,p)=>h>=8&&p>=8&&c>=7&&c<=8&&Math.abs(h-p)<=.5,r:'Hot and Personality 8+ and within half a point of each other. Crazy 7 to 8.'},
+ {t:'🌹 Date',col:0x32d4ff,good:1,f:(h,c,p)=>h>=7&&p>=7&&c<8,r:'Hot 7+, Personality 7+, Crazy under 8.'},
  {t:'🔥 Always smash',col:0xff9f0a,good:1,f:(h,c,p)=>h>=9,r:'9+ hot overrides the crazy scale.'},
- {t:'🏃 Run',col:0xff453a,good:0,f:(h,c,p)=>c>=8&&p<=4,r:'Very crazy with a weak personality.'},
- {t:'😬 Smash, with doubt',col:0xffd60a,good:2,f:(h,c,p)=>h>=7&&c>5&&p<=4,r:'Hot enough to tempt, crazy enough to worry.'},
- {t:'⚠️ Proceed carefully',col:0xffb340,good:2,f:(h,c,p)=>c>5&&h>=5,r:'Above 5 crazy: have doubt.'},
- {t:'💚 Keep',col:0x30d158,good:1,f:(h,c,p)=>p>=7&&c<=5&&h>=5,r:'Great personality, manageable crazy, solid hot.'},
- {t:'🤝 Great friend',col:0x64d2ff,good:1,f:(h,c,p)=>p>=7&&c<=5,r:'Great person; not the romantic fit.'},
- {t:'😏 Smash',col:0xff9f0a,good:1,f:(h,c,p)=>h>=6&&c<=5,r:'Hot enough, crazy in check.'},
+ {t:'🏃 Run',col:0xff453a,good:0,f:(h,c,p)=>c>=9&&p<=4,r:'Very crazy with a weak personality.'},
+ {t:'😬 Smash, with doubt',col:0xffd60a,good:2,f:(h,c,p)=>h>=7&&c>6&&p<=4,r:'Hot enough to tempt, crazy enough to worry.'},
+ {t:'⚠️ Proceed carefully',col:0xffb340,good:2,f:(h,c,p)=>c>6&&h>=5,r:'Above 6 crazy: have doubt.'},
+ {t:'💚 Keep',col:0x30d158,good:1,f:(h,c,p)=>p>=7&&c<=6&&h>=5,r:'Great personality, manageable crazy, solid hot.'},
+ {t:'🤝 Great friend',col:0x64d2ff,good:1,f:(h,c,p)=>p>=7&&c<=6,r:'Great person; not the romantic fit.'},
+ {t:'😏 Smash',col:0xff9f0a,good:1,f:(h,c,p)=>h>=6&&c<=6,r:'Hot enough, crazy in check.'},
  {t:'🙅 Pass',col:0x8e8e93,good:0,f:()=>true,r:'Nothing compelling here.'}];
 const $=i=>document.getElementById(i),el=$('c');
 const R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));el.appendChild(R.domElement);
@@ -85,9 +85,9 @@ const box=new T.Mesh(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({transp
 const edges=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1,1,1)),new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.7}));S.add(edges);
 const orb=new T.Mesh(new T.SphereGeometry(.45,48,48),new T.MeshStandardMaterial({emissiveIntensity:1.1}));S.add(orb);
 const halo=new T.Mesh(new T.SphereGeometry(.9,32,32),new T.MeshBasicMaterial({transparent:true,opacity:.18,depthWrite:false}));S.add(halo);
-const cur=new T.Vector3(.01,.01,.01),tgt=new T.Vector3(5,5,5),col=new T.Color(),acc=new T.Color();let last=-1;
+const cur=new T.Vector3(.01,.01,.01),tgt=new T.Vector3(5,5,6),col=new T.Color(),acc=new T.Color();let last=-1;
 function update(){const h=+$('h').value,c=+$('c2').value,p=+$('p').value;
- [['h','hv'],['c2','cv'],['p','pv']].forEach(([a,b])=>{const e=$(a);$(b).textContent=e.value;e.style.setProperty('--p',e.value*10+'%')});
+ [['h','hv'],['c2','cv'],['p','pv']].forEach(([a,b])=>{const e=$(a);$(b).textContent=e.value;e.style.setProperty('--p',((e.value-e.min)/(e.max-e.min)*100)+'%')});
  const i=V.findIndex(v=>v.f(h,c,p)),v=V[i];tgt.set(h,p,c);col.setHex(v.col);
  const hex='#'+col.getHexString();document.documentElement.style.setProperty('--acc',hex);
  $('v').textContent=v.t;$('r').textContent=v.r+(h>=c?' Above the diagonal.':' Below the diagonal.');
@@ -106,4 +106,4 @@ addEventListener('resize',resize);resize();
  box.material.color.copy(col);edges.material.color.copy(col);orb.material.color.copy(col);orb.material.emissive.copy(col);halo.material.color.copy(col);
  orb.position.copy(cur);halo.position.copy(cur);halo.scale.setScalar(1+.15*Math.sin(t/300));
  oc.update();R.render(S,cam)})(0);
-</script></body></html>
+</script></body></html> 
