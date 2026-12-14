@@ -55,7 +55,7 @@ import * as T from 'three';import {OrbitControls} from 'three/addons/controls/Or
 let UP_IMG='',DOWN_IMG='';
 const V=[
  {t:'🚫 Do not go near',col:0xff2d55,good:0,f:(h,c,p)=>c>=9&&p<=2&&h<=4,r:'Low hot, low personality, high crazy. Zero upside.'},
- {t:'💍 Wife material',col:0xff66cc,good:1,f:(h,c,p)=>c<=8&&h>=8&&((p>=8&&Math.abs(h-p)<=.5)||(p>7&&Math.abs(h-p)<=1)),r:'Hot 8+ with Personality 8+ (within half a point), or Personality over 7 (within one point). Crazy 8 or lower.'},
+ {t:'💍 Wife material',col:0xff66cc,good:1,f:(h,c,p)=>c<=8&&h>=8&&p>7,r:'Hot 8+, Personality over 7, Crazy 8 or lower.'},
  {t:'🌹 Date',col:0x32d4ff,good:1,f:(h,c,p)=>h>=7&&p>=7&&c<8,r:'Hot 7+, Personality 7+, Crazy under 8.'},
  {t:'🔥 Always smash',col:0xff9f0a,good:1,f:(h,c,p)=>h>=9,r:'9+ hot overrides the crazy scale.'},
  {t:'🏃 Run',col:0xff453a,good:0,f:(h,c,p)=>c>=9&&p<=4,r:'Very crazy with a weak personality.'},
